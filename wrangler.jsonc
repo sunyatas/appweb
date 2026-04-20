@@ -1,0 +1,67 @@
+/**
+ * Cloudflare Worker config for app.nonsc.com
+ *
+ * After editing bindings, run: `npx wrangler types` to regenerate `worker-configuration.d.ts`.
+ * Secrets (TURNSTILE_SECRET_KEY, ADMIN_API_TOKEN) must be added via:
+ *   npx wrangler secret put TURNSTILE_SECRET_KEY
+ *   npx wrangler secret put ADMIN_API_TOKEN
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "appweb",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-04-20",
+  "compatibility_flags": ["nodejs_compat"],
+
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  },
+
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // The Worker always runs first so we can handle /api/* before static assets.
+    // Any request not matching an API route is forwarded to env.ASSETS.fetch()
+    // inside the Worker (which itself falls back to index.html for SPA routes).
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  },
+
+  "routes": [
+    { "pattern": "app.nonsc.com", "custom_domain": true }
+  ],
+
+  "vars": {
+    "SITE_NAME": "nonsc.apps",
+    "SITE_URL": "https://app.nonsc.com",
+    "TURNSTILE_SITE_KEY": "",
+    // Max APK upload size in bytes (default 200 MiB).
+    "MAX_UPLOAD_BYTES": "209715200",
+    // Rate limiting: N downloads per window (seconds) per IP.
+    "DOWNLOAD_RATE_LIMIT": "10",
+    "DOWNLOAD_RATE_WINDOW": "600"
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "appweb-db",
+      "database_id": "REPLACE_WITH_REAL_ID"
+    }
+  ],
+
+  "r2_buckets": [
+    {
+      "binding": "R2",
+      "bucket_name": "appweb-apks"
+    }
+  ],
+
+  "kv_namespaces": [
+    {
+      "binding": "KV",
+      "id": "REPLACE_WITH_REAL_ID"
+    }
+  ]
+}

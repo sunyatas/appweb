@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply min-h-screen antialiased selection:bg-brand-500/25;
+    font-feature-settings: "cv11", "ss01", "ss03";
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500/60 ring-offset-2 ring-offset-white dark:ring-offset-slate-950;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition
+           disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-brand-600 text-white hover:bg-brand-500 active:bg-brand-700
+           shadow-sm shadow-brand-900/10;
+  }
+  .btn-ghost {
+    @apply btn border border-slate-200/80 bg-white/60 text-slate-700 hover:bg-slate-100
+           dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10;
+  }
+  .btn-danger {
+    @apply btn bg-rose-600 text-white hover:bg-rose-500;
+  }
+  .card {
+    @apply rounded-2xl border border-slate-200/70 bg-white shadow-card
+           dark:border-white/5 dark:bg-slate-900/70 dark:shadow-card-dark;
+  }
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm
+           placeholder-slate-400 shadow-sm transition
+           focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30
+           dark:border-white/10 dark:bg-slate-900 dark:text-slate-100 dark:placeholder-slate-500;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium text-slate-600 dark:text-slate-300;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-slate-200/70
+           bg-slate-50 px-2.5 py-0.5 text-xs font-medium text-slate-600
+           dark:border-white/10 dark:bg-white/5 dark:text-slate-300;
+  }
+  .prose-markdown {
+    @apply text-slate-700 leading-relaxed dark:text-slate-300;
+  }
+  .prose-markdown h1 { @apply text-xl font-semibold mt-4 mb-2 text-slate-900 dark:text-slate-100; }
+  .prose-markdown h2 { @apply text-lg font-semibold mt-4 mb-2 text-slate-900 dark:text-slate-100; }
+  .prose-markdown h3 { @apply text-base font-semibold mt-3 mb-1 text-slate-900 dark:text-slate-100; }
+  .prose-markdown p  { @apply my-2; }
+  .prose-markdown ul { @apply list-disc pl-5 my-2; }
+  .prose-markdown ol { @apply list-decimal pl-5 my-2; }
+  .prose-markdown code {
+    @apply rounded bg-slate-100 px-1.5 py-0.5 text-xs font-mono
+           dark:bg-white/10;
+  }
+  .prose-markdown pre {
+    @apply my-3 overflow-x-auto rounded-lg bg-slate-900 p-3 text-xs text-slate-100
+           dark:bg-black/40;
+  }
+  .prose-markdown a { @apply text-brand-600 underline-offset-2 hover:underline dark:text-brand-300; }
+}
+
+.bg-hero {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(61,113,242,0.18), transparent 60%),
+    radial-gradient(1000px 500px at 100% 0%, rgba(120,58,180,0.14), transparent 60%);
+}
+
+.dark .bg-hero {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(61,113,242,0.25), transparent 60%),
+    radial-gradient(1000px 500px at 100% 0%, rgba(120,58,180,0.22), transparent 60%);
+}
