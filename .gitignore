@@ -5,3 +5,7 @@ dist
 .DS_Store
 *.log
 worker-configuration.d.ts
+
+# Local GitHub deploy key (never commit private key)
+.github_deploy_key
+.github_deploy_key.pub
